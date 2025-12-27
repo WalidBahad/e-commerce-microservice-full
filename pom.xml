@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.bahad</groupId>
-	<artifactId>ecom-ii-app</artifactId>
+	<artifactId>ecom-app</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>ecom-ii-app</name>
 	<description>ecom-ii-app</description>
@@ -78,6 +78,12 @@
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-gateway-server</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-client-chat</artifactId>
+            <version>1.1.0</version>
+            <scope>compile</scope>
         </dependency>
     </dependencies>
 	<dependencyManagement>

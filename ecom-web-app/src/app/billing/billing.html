@@ -9,14 +9,14 @@
       <p class="page-subtitle">View and manage customer billing history</p>
     </div>
     <div class="billing-count" *ngIf="billing">
-      <span class="count-badge">{{billing._embedded.customers.length}}</span>
+      <span class="count-badge">{{billing._embedded.bills.length}}</span>
       <span class="count-label">Total Bills</span>
     </div>
   </div>
 
   <!-- Billing Timeline -->
-  <div class="billing-timeline" *ngIf="billing && billing._embedded.customers.length > 0">
-    <div class="timeline-item" *ngFor="let b of billing._embedded.customers">
+  <div class="billing-timeline" *ngIf="billing && billing._embedded.bills.length > 0">
+    <div class="timeline-item" *ngFor="let b of billing._embedded.bills">
       <div class="timeline-marker"></div>
 
       <div class="billing-card">
@@ -62,7 +62,7 @@
   </div>
 
   <!-- Empty State -->
-  <div class="empty-state" *ngIf="billing && billing._embedded.customers.length === 0">
+  <div class="empty-state" *ngIf="billing && billing._embedded.bills.length === 0">
     <div class="empty-icon">📭</div>
     <h2>No Billing Records Found</h2>
     <p>There are currently no billing records for this customer.</p>

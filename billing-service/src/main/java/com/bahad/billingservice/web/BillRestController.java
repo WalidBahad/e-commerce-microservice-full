@@ -1,6 +1,5 @@
 package com.bahad.billingservice.web;
 
-
 import com.bahad.billingservice.entities.Bill;
 import com.bahad.billingservice.feign.CustomerRestClient;
 import com.bahad.billingservice.feign.ProductRestClient;
@@ -12,11 +11,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
-
 @RestController
 public class BillRestController {
     @Autowired
-    private BillRepository  billRepository;
+    private BillRepository billRepository;
     @Autowired
     private ProductItemRepository productItemRepository;
     @Autowired
@@ -24,16 +22,24 @@ public class BillRestController {
     @Autowired
     private ProductRestClient productRestClient;
 
-
     @GetMapping(path = "/bills/{id}")
-    private Bill getBill(@PathVariable Long id){
+    private Bill getBill(@PathVariable Long id) {
         Bill bill = billRepository.findById(id).get();
         bill.setCustomer(customerRestClient.findCustomerById(bill.getCustomerId()));
         bill.getProductItems().forEach(productItem -> {
-            productItem.setProduct(productRestClient.getProductById(productItem.getId()));
+            productItem.setProduct(productRestClient.getProductById(productItem.getProductId()));
         });
         return bill;
     }
 
+    @GetMapping(path = "/FullBilling/{id}")
+    private Bill getFullBilling(@PathVariable Long id) {
+        Bill bill = billRepository.findById(id).get();
+        bill.setCustomer(customerRestClient.findCustomerById(bill.getCustomerId()));
+        bill.getProductItems().forEach(productItem -> {
+            productItem.setProduct(productRestClient.getProductById(productItem.getProductId()));
+        });
+        return bill;
+    }
 
 }
